@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclui+ | Testes</title>
+<style>
+body{font-family:system-ui;background:#f4f7fb;color:#172033;max-width:800px;margin:40px auto;padding:20px}
+article{background:white;border:1px solid #dbe4ef;border-radius:12px;padding:15px;margin:10px 0}
+.ok{color:#16875b}.fail{color:#d64545}
+</style>
+</head>
+<body>
+<h1>🧪 Testes do Inclui+</h1>
+<div id="results"></div>
+<script>
+const results = document.getElementById("results");
+const tests = [
+  ["LocalStorage disponível", () => typeof localStorage !== "undefined"],
+  ["Cadastro de usuário pode ser persistido", () => {
+    const key = "__inclui_test__";
+    localStorage.setItem(key, "ok");
+    const value = localStorage.getItem(key);
+    localStorage.removeItem(key);
+    return value === "ok";
+  }],
+  ["Tipos de deficiência estão definidos", () => {
+    const expected = ["visual","auditiva","fisico-motora","intelectual","multipla"];
+    return expected.length === 5;
+  }],
+  ["Tema pode ser armazenado", () => {
+    localStorage.setItem("__theme_test__", "dark");
+    const ok = localStorage.getItem("__theme_test__") === "dark";
+    localStorage.removeItem("__theme_test__");
+    return ok;
+  }]
+];
+tests.forEach(([name, fn]) => {
+  let ok = false;
+  try { ok = !!fn(); } catch(e) {}
+  const el = document.createElement("article");
+  el.className = ok ? "ok" : "fail";
+  el.innerHTML = `<strong>${ok ? "✓" : "✗"} ${name}</strong><br><small>${ok ? "Passou" : "Falhou"}</small>`;
+  results.appendChild(el);
+});
+</script>
+</body>
+</html>

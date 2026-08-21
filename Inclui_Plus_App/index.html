@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Inclui+ - aplicativo de acessibilidade urbana">
+  <title>Inclui+ | Acessibilidade Urbana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="authView" class="auth-view">
+      <div class="auth-card">
+        <div class="brand">
+          <div class="brand-icon">♿</div>
+          <div>
+            <h1>Inclui<span>+</span></h1>
+            <p>Acessibilidade urbana para todos</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-auth-tab="login">Entrar</button>
+          <button class="tab" data-auth-tab="register">Criar conta</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label>E-mail
+            <input id="loginEmail" type="email" required placeholder="seu@email.com">
+          </label>
+          <label>Senha
+            <input id="loginPassword" type="password" required placeholder="Sua senha">
+          </label>
+          <button class="primary-btn" type="submit">Entrar</button>
+          <p id="loginMessage" class="form-message"></p>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>Nome
+            <input id="registerName" type="text" required placeholder="Seu nome">
+          </label>
+          <label>E-mail
+            <input id="registerEmail" type="email" required placeholder="seu@email.com">
+          </label>
+          <label>Senha
+            <input id="registerPassword" type="password" minlength="4" required placeholder="Mínimo 4 caracteres">
+          </label>
+          <label>Tipo de deficiência
+            <select id="registerDisability" required>
+              <option value="">Selecione</option>
+              <option value="visual">Visual</option>
+              <option value="auditiva">Auditiva</option>
+              <option value="fisico-motora">Físico-motora</option>
+              <option value="intelectual">Intelectual</option>
+              <option value="multipla">Múltipla</option>
+            </select>
+          </label>
+          <button class="primary-btn" type="submit">Criar conta</button>
+          <p id="registerMessage" class="form-message"></p>
+        </form>
+
+        <p class="demo-note">Os dados deste protótipo são armazenados localmente no navegador usando LocalStorage.</p>
+      </div>
+    </section>
+
+    <section id="mainView" class="hidden">
+      <header class="topbar">
+        <div class="brand compact">
+          <div class="brand-icon">♿</div>
+          <div><strong>Inclui<span>+</span></strong><small>Acessibilidade urbana</small></div>
+        </div>
+        <div class="top-actions">
+          <button id="themeBtn" class="icon-btn" title="Alternar tema" aria-label="Alternar tema">🌙</button>
+          <button id="notifyBtn" class="icon-btn notification-button" title="Notificações" aria-label="Notificações">🔔<span id="notificationCount" class="badge">0</span></button>
+          <button id="logoutBtn" class="logout-btn">Sair</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">PAINEL PERSONALIZADO</p>
+            <h2>Olá, <span id="userName"></span>! 👋</h2>
+            <p>Confira recursos pensados para suas necessidades de mobilidade.</p>
+          </div>
+          <div class="profile-pill" id="profilePill"></div>
+        </section>
+
+        <div id="notificationPanel" class="notification-panel hidden">
+          <div class="panel-title">
+            <h3>🔔 Notificações</h3>
+            <button id="closeNotifications" class="text-btn">Fechar</button>
+          </div>
+          <div id="notificationList"></div>
+        </div>
+
+        <section>
+          <div class="section-heading">
+            <h3>Recursos recomendados</h3>
+            <button id="refreshBtn" class="secondary-btn">Atualizar</button>
+          </div>
+          <div id="resourcesGrid" class="cards-grid"></div>
+        </section>
+
+        <section class="route-section">
+          <div class="section-heading">
+            <h3>🗺️ Rotas acessíveis</h3>
+            <span class="live-label">● Atualizado agora</span>
+          </div>
+          <div id="routesList" class="routes-list"></div>
+        </section>
+
+        <section>
+          <div class="section-heading">
+            <h3>🏙️ Equipamentos urbanos</h3>
+          </div>
+          <div class="equipment-grid">
+            <article class="equipment-card"><span>🟨</span><div><strong>Piso tátil</strong><p>Guias táteis para orientação e deslocamento.</p></div></article>
+            <article class="equipment-card"><span>🚦</span><div><strong>Semáforo acessível</strong><p>Recursos sonoros e tempo adequado para travessia.</p></div></article>
+            <article class="equipment-card"><span>♿</span><div><strong>Rampa</strong><p>Acesso sem degraus em entradas e calçadas.</p></div></article>
+            <article class="equipment-card"><span>🔊</span><div><strong>Sinal sonoro</strong><p>Alertas sonoros para auxiliar na travessia.</p></div></article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegação">
+        <button class="nav-item active">⌂<span>Início</span></button>
+        <button class="nav-item" id="profileNav">👤<span>Perfil</span></button>
+      </nav>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
